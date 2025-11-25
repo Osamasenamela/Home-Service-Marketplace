@@ -1,0 +1,133 @@
+@model Home_Service_Marketplace.Models.Job
+
+@{
+    ViewData["Title"] = "Request a Service";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-plus me-2"></i>Request a Service</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label">Service Title *</label>
+                            <input asp-for="Title" class="form-control" placeholder="e.g., Fix leaking kitchen tap" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Detailed Description *</label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe the work needed in detail"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Address" class="form-label">Address *</label>
+                                    <input asp-for="Address" class="form-control" placeholder="Street address" />
+                                    <span asp-validation-for="Address" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label asp-for="City" class="form-label">City *</label>
+                                    <input asp-for="City" class="form-control" placeholder="City" />
+                                    <span asp-validation-for="City" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label asp-for="Province" class="form-label">Province *</label>
+                                    <select asp-for="Province" class="form-select">
+                                        <option value="">Select Province</option>
+                                        <option value="Western Cape">Western Cape</option>
+                                        <option value="Gauteng">Gauteng</option>
+                                        <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+                                        <option value="Eastern Cape">Eastern Cape</option>
+                                        <option value="Free State">Free State</option>
+                                        <option value="Limpopo">Limpopo</option>
+                                        <option value="Mpumalanga">Mpumalanga</option>
+                                        <option value="Northern Cape">Northern Cape</option>
+                                        <option value="North West">North West</option>
+                                    </select>
+                                    <span asp-validation-for="Province" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="PostalCode" class="form-label">Postal Code</label>
+                                    <input asp-for="PostalCode" class="form-control" placeholder="Postal code" />
+                                    <span asp-validation-for="PostalCode" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="RequestedDate" class="form-label">Preferred Date</label>
+                                    <input asp-for="RequestedDate" class="form-control" type="date" />
+                                    <span asp-validation-for="RequestedDate" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="EstimatedCost" class="form-label">Estimated Budget (R)</label>
+                                    <input asp-for="EstimatedCost" class="form-control" type="number" step="0.01" placeholder="0.00" />
+                                    <span asp-validation-for="EstimatedCost" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <div class="form-check mt-4">
+                                        <input asp-for="IsUrgent" class="form-check-input" type="checkbox" />
+                                        <label asp-for="IsUrgent" class="form-check-label">
+                                            <i class="fas fa-exclamation-triangle me-1"></i>Urgent Service
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="SpecialInstructions" class="form-label">Special Instructions</label>
+                            <textarea asp-for="SpecialInstructions" class="form-control" rows="3" placeholder="Any special requirements or access instructions"></textarea>
+                            <span asp-validation-for="SpecialInstructions" class="text-danger"></span>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <h6><i class="fas fa-info-circle me-2"></i>What happens next?</h6>
+                            <ol class="mb-0">
+                                <li>Your request will be sent to qualified service providers in your area</li>
+                                <li>You'll receive quotes from interested providers</li>
+                                <li>Compare quotes and choose the best provider for your needs</li>
+                                <li>Schedule the work and pay securely through our platform</li>
+                            </ol>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="/" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane me-1"></i>Submit Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

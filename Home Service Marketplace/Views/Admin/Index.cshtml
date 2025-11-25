@@ -1,0 +1,169 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid my-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4"><i class="fas fa-tachometer-alt me-2"></i>Admin Dashboard</h1>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4>@ViewBag.Stats.TotalUsers</h4>
+                            <p class="mb-0">Total Users</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-users fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4>@ViewBag.Stats.TotalServiceProviders</h4>
+                            <p class="mb-0">Service Providers</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-tools fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4>@ViewBag.Stats.TotalJobs</h4>
+                            <p class="mb-0">Total Jobs</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-clipboard-list fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <h4>R@ViewBag.Stats.TotalRevenue.ToString("F0")</h4>
+                            <p class="mb-0">Total Revenue</p>
+                        </div>
+                        <div class="align-self-center">
+                            <i class="fas fa-money-bill-wave fa-2x"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Pending Service Providers -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Pending Service Providers</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.PendingProviders.Count > 0)
+                    {
+                        @foreach (var provider in ViewBag.PendingProviders)
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-3 p-3 border rounded">
+                                <div>
+                                    <h6 class="mb-1">@provider.BusinessName</h6>
+                                    <small class="text-muted">@provider.User.FirstName @provider.User.LastName</small>
+                                    <br>
+                                    <small class="text-muted">@provider.Description</small>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <form asp-action="VerifyProvider" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@provider.Id" />
+                                        <button type="submit" class="btn btn-success btn-sm">
+                                            <i class="fas fa-check me-1"></i>Verify
+                                        </button>
+                                    </form>
+                                    <form asp-action="RejectProvider" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@provider.Id" />
+                                        <button type="submit" class="btn btn-danger btn-sm" 
+                                                onclick="return confirm('Are you sure you want to reject this provider?')">
+                                            <i class="fas fa-times me-1"></i>Reject
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center">No pending providers</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Jobs -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Recent Jobs</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.RecentJobs.Count > 0)
+                    {
+                        @foreach (var job in ViewBag.RecentJobs)
+                        {
+                            <div class="d-flex justify-content-between align-items-center mb-3 p-3 border rounded">
+                                <div>
+                                    <h6 class="mb-1">@job.Title</h6>
+                                    <small class="text-muted">@job.Customer.FirstName @job.Customer.LastName</small>
+                                    <br>
+                                    <span class="badge @GetStatusBadgeClass(job.Status)">@job.Status</span>
+                                </div>
+                                <div class="text-end">
+                                    <div class="fw-bold">R@job.EstimatedCost.ToString("F0")</div>
+                                    <small class="text-muted">@job.CreatedAt.ToString("MMM dd")</small>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center">No recent jobs</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Pending" => "bg-warning",
+            "Assigned" => "bg-info",
+            "InProgress" => "bg-primary",
+            "Completed" => "bg-success",
+            "Cancelled" => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+}

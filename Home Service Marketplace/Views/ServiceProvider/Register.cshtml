@@ -1,0 +1,117 @@
+@model Home_Service_Marketplace.Models.ServiceProvider
+
+@{
+    ViewData["Title"] = "Become a Service Provider";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-tools me-2"></i>Become a Service Provider</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Register" method="post">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="BusinessName" class="form-label">Business Name *</label>
+                                    <input asp-for="BusinessName" class="form-control" placeholder="Enter your business name" />
+                                    <span asp-validation-for="BusinessName" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="LicenseNumber" class="form-label">License Number</label>
+                                    <input asp-for="LicenseNumber" class="form-control" placeholder="Enter your license number" />
+                                    <span asp-validation-for="LicenseNumber" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Business Description *</label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Describe your services and experience"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="InsuranceNumber" class="form-label">Insurance Number</label>
+                                    <input asp-for="InsuranceNumber" class="form-control" placeholder="Enter your insurance number" />
+                                    <span asp-validation-for="InsuranceNumber" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="ServiceAreas" class="form-label">Service Areas</label>
+                                    <input asp-for="ServiceAreas" class="form-control" placeholder="e.g., Cape Town, Johannesburg" />
+                                    <span asp-validation-for="ServiceAreas" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="HourlyRate" class="form-label">Hourly Rate (R) *</label>
+                                    <input asp-for="HourlyRate" class="form-control" type="number" step="0.01" placeholder="0.00" />
+                                    <span asp-validation-for="HourlyRate" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="CalloutFee" class="form-label">Callout Fee (R) *</label>
+                                    <input asp-for="CalloutFee" class="form-control" type="number" step="0.01" placeholder="0.00" />
+                                    <span asp-validation-for="CalloutFee" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Service Categories *</label>
+                            <div class="row">
+                                @foreach (var category in ViewBag.Categories)
+                                {
+                                    <div class="col-md-6 col-lg-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="selectedCategories" value="@category.Id" id="category_@category.Id" />
+                                            <label class="form-check-label" for="category_@category.Id">
+                                                <i class="@category.Icon me-2"></i>@category.Name
+                                            </label>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <h6><i class="fas fa-info-circle me-2"></i>Important Information</h6>
+                            <ul class="mb-0">
+                                <li>You will need to provide proof of insurance and licensing</li>
+                                <li>All service providers are subject to background checks</li>
+                                <li>You can update your profile and services after registration</li>
+                                <li>Platform commission is 10-15% per completed job</li>
+                            </ul>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="/ServiceProvider" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-1"></i>Back to Providers
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-check me-1"></i>Register as Provider
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,238 @@
+﻿@{
+    ViewData["Title"] = "Home Services Marketplace";
+}
+
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold text-primary mb-4">Find Trusted Home Service Professionals</h1>
+                <p class="lead mb-4">Connect with verified plumbers, electricians, handymen, and more. Get quality work done at competitive prices.</p>
+                <div class="d-flex gap-3">
+                    <a href="/Account/Login?ReturnUrl=/Job/Create" class="btn btn-primary btn-lg">Request a Service</a>
+                    <a href="/Account/Login?ReturnUrl=/ServiceProvider/Register" class="btn btn-outline-primary btn-lg">Become a Provider</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1581578731548-c6a0c3f2fcc0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80" 
+                     alt="Home Services" class="img-fluid rounded shadow" 
+                     onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgdmlld0JveD0iMCAwIDgwMCA2MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik00MDAgMzAwTDUwMCA0MDBINzAwVjUwMEg0MDBWMzAwWiIgZmlsbD0iIzAwN0JGRiIvPgo8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjUwIiBmaWxsPSIjRkZGRkZGIi8+Cjx0ZXh0IHg9IjQwMCIgeT0iNTUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNjY2IiBmb250LXNpemU9IjI0IiBmb250LWZhbWlseT0iQXJpYWwiPkhvbWUgU2VydmljZXM8L3RleHQ+Cjwvc3ZnPg=='">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center mb-5">Popular Services</h2>
+        </div>
+    </div>
+    <div class="row g-4">
+        @foreach (var category in ViewBag.Categories)
+        {
+            <div class="col-md-4 col-lg-2">
+                <div class="card service-card h-100 text-center">
+                    <div class="card-img-top service-image">
+                        @if (category.Name == "Plumbing")
+                        {
+                            <img src="https://images.unsplash.com/photo-1581578731548-c6a0c3f2fcc0?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80" 
+                                 alt="Plumbing Services" class="img-fluid"
+                                 onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik0xNTAgNTBMMjAwIDEwMEgyNTBWMTUwSDE1MFY1MFoiIGZpbGw9IiMwMDdCRkYiLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTAwIiByPSIyMCIgZmlsbD0iI0ZGRkZGRiIvPgo8dGV4dCB4PSIxNTAiIHk9IjE4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1zaXplPSIxNiIgZm9udC1mYW1pbHk9IkFyaWFsIj5QbHVtYmluZzwvdGV4dD4KPC9zdmc+'">
+                        }
+                        else if (category.Name == "Electrical")
+                        {
+                            <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80" 
+                                 alt="Electrical Services" class="img-fluid"
+                                 onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik0xNTAgNTBMMjAwIDEwMEgyNTBWMTUwSDE1MFY1MFoiIGZpbGw9IiNGRkQ3MDAiLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTAwIiByPSIyMCIgZmlsbD0iI0ZGRkZGRiIvPgo8dGV4dCB4PSIxNTAiIHk9IjE4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1zaXplPSIxNiIgZm9udC1mYW1pbHk9IkFyaWFsIj5FbGVjdHJpY2FsPC90ZXh0Pgo8L3N2Zz4='">
+                        }
+                        else if (category.Name == "Handyman")
+                        {
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80" 
+                                 alt="Handyman Services" class="img-fluid"
+                                 onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik0xNTAgNTBMMjAwIDEwMEgyNTBWMTUwSDE1MFY1MFoiIGZpbGw9IiM2QjQ0NDQiLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTAwIiByPSIyMCIgZmlsbD0iI0ZGRkZGRiIvPgo8dGV4dCB4PSIxNTAiIHk9IjE4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1zaXplPSIxNiIgZm9udC1mYW1pbHk9IkFyaWFsIj5IYW5keW1hbjwvdGV4dD4KPC9zdmc+'">
+                        }
+                        else if (category.Name == "HVAC")
+                        {
+                            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80" 
+                                 alt="HVAC Services" class="img-fluid"
+                                 onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik0xNTAgNTBMMjAwIDEwMEgyNTBWMTUwSDE1MFY1MFoiIGZpbGw9IiMxN0E5NTQiLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTAwIiByPSIyMCIgZmlsbD0iI0ZGRkZGRiIvPgo8dGV4dCB4PSIxNTAiIHk9IjE4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1zaXplPSIxNiIgZm9udC1mYW1pbHk9IkFyaWFsIj5IVkFDPC90ZXh0Pgo8L3N2Zz4='">
+                        }
+                        else if (category.Name == "Painting")
+                        {
+                            <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80" 
+                                 alt="Painting Services" class="img-fluid"
+                                 onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik0xNTAgNTBMMjAwIDEwMEgyNTBWMTUwSDE1MFY1MFoiIGZpbGw9IiNGRjYzNDciLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTAwIiByPSIyMCIgZmlsbD0iI0ZGRkZGRiIvPgo8dGV4dCB4PSIxNTAiIHk9IjE4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1zaXplPSIxNiIgZm9udC1mYW1pbHk9IkFyaWFsIj5QYWludGluZzwvdGV4dD4KPC9zdmc+'">
+                        }
+                        else if (category.Name == "Carpentry")
+                        {
+                            <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200&q=80" 
+                                 alt="Carpentry Services" class="img-fluid"
+                                 onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik0xNTAgNTBMMjAwIDEwMEgyNTBWMTUwSDE1MFY1MFoiIGZpbGw9IiM4QjQ1MTMiLz4KPGNpcmNsZSBjeD0iMTUwIiBjeT0iMTAwIiByPSIyMCIgZmlsbD0iI0ZGRkZGRiIvPgo8dGV4dCB4PSIxNTAiIHk9IjE4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzY2NiIgZm9udC1zaXplPSIxNiIgZm9udC1mYW1pbHk9IkFyaWFsIj5DYXJwZW50cnk8L3RleHQ+Cjwvc3ZnPg=='">
+                        }
+                    </div>
+                    <div class="card-body">
+                        <i class="@category.Icon fa-2x text-primary mb-2"></i>
+                        <h5 class="card-title">@category.Name</h5>
+                        <p class="card-text small">@category.Description</p>
+                        <a href="/Account/Login?ReturnUrl=/ServiceProvider?category=@category.Id" class="btn btn-outline-primary btn-sm">Find Providers</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="bg-light py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="text-center mb-5">Featured Service Providers</h2>
+            </div>
+        </div>
+        <div class="row g-4">
+            @foreach (var provider in ViewBag.FeaturedServiceProviders)
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="card provider-card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="avatar bg-primary text-white rounded-circle me-3">
+                                    @provider.User.FirstName.Substring(0, 1)@provider.User.LastName.Substring(0, 1)
+                                </div>
+                                <div>
+                                    <h6 class="mb-0">@provider.BusinessName</h6>
+                                    <small class="text-muted">@provider.User.FirstName @provider.User.LastName</small>
+                                </div>
+                            </div>
+                            <p class="card-text small">@provider.Description</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="rating">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <i class="fas fa-star @(i <= provider.Rating ? "text-warning" : "text-muted")"></i>
+                                    }
+                                    <span class="ms-1">(@provider.TotalJobs jobs)</span>
+                                </div>
+                                <a href="/ServiceProvider/Details/@provider.Id" class="btn btn-primary btn-sm">View Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="text-center mb-5">How It Works</h2>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="text-center">
+                <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3">1</div>
+                <h4>Request a Service</h4>
+                <p>Describe your home service needs and get matched with qualified professionals in your area.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="text-center">
+                <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3">2</div>
+                <h4>Get Quotes</h4>
+                <p>Receive competitive quotes from verified service providers. Compare prices and reviews.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="text-center">
+                <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3">3</div>
+                <h4>Book & Pay</h4>
+                <p>Choose your preferred provider, schedule the work, and pay securely through our platform.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 100px 0;
+}
+
+.service-card {
+    transition: transform 0.3s ease;
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.service-image {
+    height: 150px;
+    overflow: hidden;
+    position: relative;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-image img {
+    transform: scale(1.05);
+}
+
+.service-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(0,123,255,0.1), rgba(0,123,255,0.3));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.service-card:hover .service-image::after {
+    opacity: 1;
+}
+
+.provider-card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.provider-card:hover {
+    transform: translateY(-2px);
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+</style>

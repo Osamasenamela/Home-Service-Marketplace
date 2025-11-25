@@ -1,0 +1,117 @@
+@model IEnumerable<Home_Service_Marketplace.Models.Job>
+
+@{
+    ViewData["Title"] = "My Jobs";
+}
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1><i class="fas fa-list me-2"></i>My Jobs</h1>
+                <a href="/Job/Create" class="btn btn-primary">
+                    <i class="fas fa-plus me-1"></i>Request New Service
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var job in Model)
+        {
+            <div class="col-12">
+                <div class="card job-card">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <div class="d-flex align-items-center mb-2">
+                                    <h5 class="mb-0 me-3">@job.Title</h5>
+                                    <span class="badge @GetStatusBadgeClass(job.Status)">@job.Status</span>
+                                </div>
+                                <p class="text-muted mb-2">@job.Description</p>
+                                <div class="row text-muted small">
+                                    <div class="col-md-3">
+                                        <i class="fas fa-map-marker-alt me-1"></i>@job.City, @job.Province
+                                    </div>
+                                    <div class="col-md-3">
+                                        <i class="fas fa-calendar me-1"></i>@job.CreatedAt.ToString("MMM dd, yyyy")
+                                    </div>
+                                    <div class="col-md-3">
+                                        <i class="fas fa-money-bill me-1"></i>R@job.EstimatedCost.ToString("F0")
+                                    </div>
+                                    <div class="col-md-3">
+                                        @if (job.IsUrgent)
+                                        {
+                                            <span class="text-danger"><i class="fas fa-exclamation-triangle me-1"></i>Urgent</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <div class="d-flex flex-column gap-2">
+                                    <a href="/Job/Details/@job.Id" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-eye me-1"></i>View Details
+                                    </a>
+                                    @if (job.Status == "Pending" || job.Status == "Assigned")
+                                    {
+                                        <form asp-action="Cancel" method="post" class="d-inline">
+                                            <input type="hidden" name="id" value="@job.Id" />
+                                            <button type="submit" class="btn btn-outline-danger btn-sm" 
+                                                    onclick="return confirm('Are you sure you want to cancel this job?')">
+                                                <i class="fas fa-times me-1"></i>Cancel
+                                            </button>
+                                        </form>
+                                    }
+                                    @if (job.Status == "Completed" && !job.Reviews.Any())
+                                    {
+                                        <a href="/Job/Review/@job.Id" class="btn btn-warning btn-sm">
+                                            <i class="fas fa-star me-1"></i>Leave Review
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-clipboard-list fa-3x text-muted mb-3"></i>
+            <h4>No Jobs Yet</h4>
+            <p class="text-muted">Start by requesting your first service!</p>
+            <a href="/Job/Create" class="btn btn-primary">Request a Service</a>
+        </div>
+    }
+</div>
+
+@functions {
+    string GetStatusBadgeClass(string status)
+    {
+        return status switch
+        {
+            "Pending" => "bg-warning",
+            "Assigned" => "bg-info",
+            "InProgress" => "bg-primary",
+            "Completed" => "bg-success",
+            "Cancelled" => "bg-danger",
+            _ => "bg-secondary"
+        };
+    }
+}
+
+<style>
+.job-card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+</style>
